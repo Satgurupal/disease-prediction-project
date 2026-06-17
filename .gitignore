@@ -1,0 +1,34 @@
+# Virtual Environment
+skin_env/
+skin_env_broken/
+__pycache__/
+
+# Python
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+.Python
+build/
+dist/
+
+# Large model files
+best_skin_model.keras
+symptoms_model.pkl
+
+# Uploaded files
+static/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

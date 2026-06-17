@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skin Disease Prediction</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background: white;
+            width: 50%;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input[type="file"] {
+            margin: 10px 0;
+        }
+
+        .symptoms {
+            text-align: left;
+            margin: 20px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 Skin Disease Prediction System</h1>
+
+    {% if image_url %}
+        <div class="result">
+            <h3>Uploaded Image</h3>
+            <img src="{{ image_url }}" alt="Uploaded image" style="max-width: 100%; margin-top: 20px; border-radius: 10px;" />
+        </div>
+    {% endif %}
+
+    <div class="preview" id="preview-container" style="display:none;">
+        <h3>Selected Image Preview</h3>
+        <img id="preview-image" src="#" alt="Selected image preview" style="max-width: 100%; border-radius: 10px; margin-bottom: 20px;" />
+    </div>
+
+    <form id="upload-form" action="/predict" method="POST" enctype="multipart/form-data">
+
+        <h3>Upload Image</h3>
+        <input type="file" name="image" id="image-input" accept="image/*" required>
+
+        <h3>Select Symptoms</h3>
+
+        <div class="symptoms">
+            <input type="checkbox" name="symptoms" value="itching"> Itching<br>
+            <input type="checkbox" name="symptoms" value="redness"> Redness<br>
+            <input type="checkbox" name="symptoms" value="pain"> Pain<br>
+            <input type="checkbox" name="symptoms" value="pus"> Pus<br>
+            <input type="checkbox" name="symptoms" value="swelling"> Swelling<br>
+            <input type="checkbox" name="symptoms" value="dry_skin"> Dry Skin<br>
+            <input type="checkbox" name="symptoms" value="burning"> Burning<br>
+            <input type="checkbox" name="symptoms" value="lumps"> Lumps<br>
+            <input type="checkbox" name="symptoms" value="scaling"> Scaling<br>
+            <input type="checkbox" name="symptoms" value="fever"> Fever<br>
+        </div>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            {{ result }}
+        </div>
+    {% endif %}
+</div>
+
+<script>
+const imageInput = document.getElementById('image-input');
+const previewContainer = document.getElementById('preview-container');
+const previewImage = document.getElementById('preview-image');
+
+imageInput.addEventListener('change', function() {
+    const file = this.files[0];
+    if (!file) {
+        previewContainer.style.display = 'none';
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        previewImage.src = event.target.result;
+        previewContainer.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>
