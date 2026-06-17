@@ -19,6 +19,9 @@ symptoms_model.pkl
 # Uploaded files
 static/uploads/
 
+# Dataset folder
+Dataset/
+
 # IDE
 .vscode/
 .idea/
